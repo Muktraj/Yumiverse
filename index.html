@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yumiverse | Food Truck Orders</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --yellow: #ffc928;
+      --yellow2: #ffdf70;
+      --brown: #4b2b17;
+      --cream: #fffaf0;
+      --ink: #30251d;
+      --muted: #817568;
+      --line: #f0e5d2
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      background: #fffdf8;
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif
+    }
+
+    .brand-font,
+    h1,
+    h2,
+    h3,
+    .display-font {
+      font-family: 'Fredoka', sans-serif
+    }
+
+    .topbar {
+      background: var(--brown);
+      color: #fff;
+      padding: 9px 0;
+      font-size: .85rem
+    }
+
+    .navbar {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20
+    }
+
+    .logo {
+      height: 62px;
+      width: 160px;
+      object-fit: contain;
+      object-position: left center
+    }
+
+    .nav-link {
+      font-weight: 700;
+      color: var(--brown) !important
+    }
+
+    .btn-y {
+      background: var(--yellow);
+      border: 0;
+      color: var(--brown);
+      font-weight: 800;
+      border-radius: 13px;
+      padding: 11px 18px
+    }
+
+    .btn-y:hover {
+      background: #f2b900;
+      color: var(--brown)
+    }
+
+    .btn-outline-b {
+      border: 1.5px solid var(--brown);
+      color: var(--brown);
+      font-weight: 700;
+      border-radius: 12px
+    }
+
+    .hero {
+      background: radial-gradient(circle at 85% 25%, #fff0bd 0 12%, transparent 13%), linear-gradient(120deg, #fff6d9, #fffdf8 58%);
+      border-radius: 28px;
+      padding: 48px 42px;
+      overflow: hidden;
+      position: relative
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4.5rem);
+      line-height: 1.02;
+      color: var(--brown)
+    }
+
+    .hero p {
+      max-width: 520px;
+      color: #6e5b49;
+      font-size: 1.05rem
+    }
+
+    .hero-art {
+      font-size: 8rem;
+      filter: drop-shadow(0 12px 8px #d9a93d55)
+    }
+
+    .section-title {
+      color: var(--brown);
+      font-weight: 700
+    }
+
+    .panel,
+    .menu-card,
+    .stat-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 8px 25px #6e4a1510
+    }
+
+    .menu-card {
+      height: 100%;
+      overflow: hidden;
+      transition: .2s
+    }
+
+    .menu-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px #6e4a1520
+    }
+
+    .food-art {
+      height: 130px;
+      background: linear-gradient(135deg, #fff1c5, #fff9e9);
+      display: grid;
+      place-items: center;
+      font-size: 4.6rem
+    }
+
+    .price {
+      font-weight: 800;
+      color: var(--brown)
+    }
+
+    .pill {
+      background: #fff2c4;
+      color: #785018;
+      border-radius: 100px;
+      padding: 5px 10px;
+      font-size: .75rem;
+      font-weight: 800
+    }
+
+    .stat-card {
+      padding: 18px
+    }
+
+    .stat-num {
+      font-family: 'Fredoka';
+      font-size: 2rem;
+      color: var(--brown)
+    }
+
+    .admin-shell {
+      background: #fff9eb;
+      border-radius: 24px;
+      padding: 20px
+    }
+
+    .admin-nav .nav-link {
+      border-radius: 12px;
+      padding: 10px 14px
+    }
+
+    .admin-nav .nav-link.active {
+      background: var(--yellow);
+      color: var(--brown) !important
+    }
+
+    .form-control,
+    .form-select {
+      border-radius: 11px;
+      border-color: #e9ddca;
+      padding: 10px 12px
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: #e6b51f;
+      box-shadow: 0 0 0 .2rem #ffc92830
+    }
+
+    .table thead th {
+      background: #fff6db;
+      color: var(--brown);
+      font-size: .82rem;
+      white-space: nowrap
+    }
+
+    .table td {
+      vertical-align: middle
+    }
+
+    .empty {
+      padding: 35px;
+      text-align: center;
+      color: var(--muted)
+    }
+
+    .cart-line {
+      border-bottom: 1px dashed var(--line);
+      padding: 10px 0
+    }
+
+    .toast-container {
+      z-index: 100
+    }
+
+    footer {
+      background: var(--brown);
+      color: #fff
+    }
+
+    .hidden {
+      display: none !important
+    }
+
+    #printReceipt {
+      display: none
+    }
+
+    @media print {
+      @page {
+        size: 58mm auto;
+        margin: 3mm
+      }
+
+      body * {
+        visibility: hidden !important
+      }
+
+      #printReceipt,
+      #printReceipt * {
+        visibility: visible !important
+      }
+
+      #printReceipt {
+        display: block !important;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 52mm;
+        color: #000;
+        background: #fff;
+        font: 12px/1.35 monospace;
+        padding: 0
+      }
+
+      #printReceipt .r-center {
+        text-align: center
+      }
+
+      #printReceipt .r-line {
+        border-top: 1px dashed #000;
+        margin: 7px 0
+      }
+
+      #printReceipt .r-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 5px
+      }
+
+      #printReceipt h2 {
+        font: bold 17px monospace;
+        margin: 4px 0
+      }
+
+      #printReceipt .r-small {
+        font-size: 10px
+      }
+    }
+
+    @media(max-width:767px) {
+      .hero {
+        padding: 32px 22px
+      }
+
+      .hero-art {
+        font-size: 5rem
+      }
+
+      .logo {
+        height: 52px;
+        width: 135px
+      }
+
+      .admin-shell {
+        padding: 12px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="container d-flex justify-content-between"><span>🌙 Curating Midnight Indulgence</span><span>Yumiverse
+        Food Truck POS</span></div>
+  </div>
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="#"><img class="logo" src="logo.jpeg" alt="Yumiverse logo"></a>
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav"><span
+          class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="nav">
+        <div class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+          <a class="nav-link" href="#ordering">Take Order</a><a class="nav-link" href="#admin">Admin</a>
+          <button class="btn btn-y ms-lg-2" onclick="showSection('ordering')">Start Ordering →</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <section class="hero mb-5">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <span class="pill mb-3 d-inline-block">FRESH • QUICK • DELICIOUS</span>
+          <h1 class="mb-3">Good food.<br><span style="color:#e5a900">Great moments.</span></h1>
+          <p class="mb-4">Welcome to Yumiverse — your little universe of midnight indulgence. Browse the menu, build an
+            order and let the good food moments begin.</p>
+          <a class="btn btn-y" href="#ordering">Take a New Order <span class="ms-2">→</span></a>
+        </div>
+        <div class="col-lg-4 text-center">
+          <div class="hero-art">🍔 🍟</div>
+          <div class="fw-bold" style="color:var(--brown)">Made with love, served with joy.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ordering" class="mb-5">
+      <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-3">
+        <div><span class="pill">ORDER DESK</span>
+          <h2 class="section-title mt-2 mb-0">Create customer order</h2>
+          <div class="text-secondary small">Select items, add quantities and confirm the bill.</div>
+        </div>
+        <div class="text-secondary small">Order date: <strong id="todayLabel"></strong></div>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div class="d-flex gap-2 flex-wrap mb-3">
+            <input class="form-control" style="max-width:280px" id="menuSearch" placeholder="Search menu..."
+              oninput="renderMenu()">
+            <select class="form-select" style="max-width:180px" id="categoryFilter" onchange="renderMenu()">
+              <option value="">All categories</option>
+            </select>
+          </div>
+          <div class="row g-3" id="menuGrid"></div>
+        </div>
+        <div class="col-lg-5">
+          <div class="panel p-3 p-md-4">
+            <div class="d-flex justify-content-between align-items-center">
+              <h3 class="mb-0">🛒 Current order</h3><button class="btn btn-sm btn-outline-b"
+                onclick="clearCart()">Clear</button>
+            </div>
+            <div id="cartItems" class="my-3">
+              <div class="empty">Your order is empty.<br>Choose something delicious!</div>
+            </div>
+            <div class="d-flex justify-content-between border-top pt-3"><span>Subtotal</span><strong
+                id="subtotal">₹0.00</strong></div>
+            <div class="d-flex justify-content-between mt-2 fs-5"><strong>Total</strong><strong class="price"
+                id="total">₹0.00</strong></div>
+            <hr>
+            <label class="form-label fw-bold">Customer mobile number</label>
+            <input class="form-control mb-2" id="customerPhone" inputmode="numeric" maxlength="10"
+              placeholder="10-digit mobile number">
+            <label class="form-label fw-bold">Payment method</label>
+            <select class="form-select mb-3" id="paymentMethod">
+              <option value="Cash">Cash</option>
+              <option value="Online">Online</option>
+            </select>
+            <button class="btn btn-y w-100 py-3" onclick="placeOrder()">Confirm Order & Generate Feedback Link</button>
+            <div class="small text-secondary mt-2">After confirmation, a WhatsApp message with the feedback link will be
+              prepared. You can send it to the customer.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="admin" class="mb-5">
+      <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-3">
+        <div><span class="pill">CONTROL CENTER</span>
+          <h2 class="section-title mt-2 mb-0">Admin dashboard</h2>
+          <div class="text-secondary small">Manage menu, track orders and export daily reports.</div>
+        </div>
+        <button class="btn btn-outline-b" onclick="exportDailyPDF()">⬇ Download today's PDF</button>
+      </div>
+      <div class="admin-shell">
+        <ul class="nav admin-nav gap-2 mb-4">
+          <li class="nav-item"><button class="nav-link active" data-tab="overview"
+              onclick="adminTab('overview',this)">Overview</button></li>
+          <li class="nav-item"><button class="nav-link" data-tab="orders" onclick="adminTab('orders',this)">Order
+              history</button></li>
+          <li class="nav-item"><button class="nav-link" data-tab="menu" onclick="adminTab('menu',this)">Manage
+              menu</button></li>
+        </ul>
+        <div id="tab-overview">
+          <div class="row g-3 mb-4">
+            <div class="col-6 col-lg-3">
+              <div class="stat-card">
+                <div class="text-secondary small">Today's orders</div>
+                <div class="stat-num" id="statOrders">0</div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="stat-card">
+                <div class="text-secondary small">Today's sales</div>
+                <div class="stat-num" id="statSales">₹0</div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="stat-card">
+                <div class="text-secondary small">Cash received</div>
+                <div class="stat-num" id="statCash">₹0</div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="stat-card">
+                <div class="text-secondary small">Online payments</div>
+                <div class="stat-num" id="statOnline">₹0</div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="stat-card d-flex align-items-center justify-content-between flex-wrap gap-2">
+                <div>
+                  <div class="text-secondary small">Next token number</div>
+                  <div class="stat-num" id="nextTokenNumber">1</div>
+                </div><button class="btn btn-outline-b" onclick="resetTokenCounter()">↻ Reset token number</button>
+              </div>
+            </div>
+          </div>
+          <div class="panel p-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h5 class="mb-0">Recent orders</h5><button class="btn btn-sm btn-outline-b"
+                onclick="adminTab('orders',document.querySelector('[data-tab=orders]'))">View all</button>
+            </div>
+            <div class="table-responsive">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Token</th>
+                    <th>Order</th>
+                    <th>Time</th>
+                    <th>Mobile</th>
+                    <th>Total</th>
+                    <th>Payment</th>
+                  </tr>
+                </thead>
+                <tbody id="recentOrders"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div id="tab-orders" class="hidden">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <h5 class="mb-0">All orders</h5><input type="date" id="historyDate" class="form-control"
+              style="max-width:190px" onchange="renderOrders()">
+          </div>
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Token</th>
+                  <th>Order ID</th>
+                  <th>Date & time</th>
+                  <th>Customer</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Payment</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="ordersTable"></tbody>
+            </table>
+          </div>
+        </div>
+        <div id="tab-menu" class="hidden">
+          <div class="row g-4">
+            <div class="col-lg-5">
+              <div class="panel p-3">
+                <h5 id="menuFormTitle">Add menu item</h5><input type="hidden" id="editMenuId">
+                <label class="form-label">Item name</label><input class="form-control mb-2" id="itemName"
+                  placeholder="e.g. Classic Burger">
+                <label class="form-label">Category</label><input class="form-control mb-2" id="itemCategory"
+                  placeholder="e.g. Burgers">
+                <label class="form-label">Price (₹)</label><input class="form-control mb-2" id="itemPrice" type="number"
+                  min="1" placeholder="149">
+                <label class="form-label">Emoji / icon</label><input class="form-control mb-3" id="itemEmoji"
+                  maxlength="4" placeholder="🍔">
+                <button class="btn btn-y w-100" onclick="saveMenuItem()">Save menu item</button><button
+                  class="btn btn-link w-100 text-secondary" onclick="resetMenuForm()">Cancel edit</button>
+              </div>
+            </div>
+            <div class="col-lg-7">
+              <div class="panel p-3">
+                <h5>Current menu</h5>
+                <div id="adminMenuList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="text-center py-4 mb-4">
+      <img src="logo.jpeg" alt="Yumiverse" style="width:190px;max-width:70%;object-fit:contain">
+      <p class="text-secondary mt-2 mb-0">A little universe of delicious possibilities.</p>
+    </section>
+  </main>
+  <footer class="py-4">
+    <div class="container d-flex justify-content-between flex-wrap gap-2"><span class="fw-bold">Yumiverse ©
+        2026</span><span class="small">Curating Midnight Indulgence 🌙</span></div>
+  </footer>
+  <div id="printReceipt"></div>
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="liveToast" class="toast">
+      <div class="toast-header"><strong class="me-auto">Yumiverse</strong><button class="btn-close"
+          data-bs-dismiss="toast"></button></div>
+      <div class="toast-body" id="toastMsg"></div>
+    </div>
+  </div>
+  <div class="modal fade" id="orderModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="border-radius:20px">
+        <div class="modal-header">
+          <h5 class="modal-title">Order confirmed 🎉</h5><button class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="orderReceipt"></div>
+        <div class="modal-footer flex-wrap"><button class="btn btn-outline-b"
+            data-bs-dismiss="modal">Close</button><button class="btn btn-outline-b" id="printBillBtn">🖨 Print
+            Bill</button><button class="btn btn-y" id="sendFeedbackBtn">Send feedback link on WhatsApp</button></div>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script>
+    const money = n => '₹' + Number(n || 0).toFixed(2);
+    const today = () => new Date().toLocaleDateString('en-CA');
+    const seedMenu = [
+      { id: 1, name: 'Classic Burger', category: 'Burgers', price: 149, emoji: '🍔', active: true },
+      { id: 2, name: 'Cheese Burst Burger', category: 'Burgers', price: 189, emoji: '🍔', active: true },
+      { id: 3, name: 'Peri Peri Fries', category: 'Sides', price: 99, emoji: '🍟', active: true },
+      { id: 4, name: 'Loaded Nachos', category: 'Sides', price: 139, emoji: '🧀', active: true },
+      { id: 5, name: 'Cold Coffee', category: 'Drinks', price: 119, emoji: '🥤', active: true },
+      { id: 6, name: 'Chocolate Shake', category: 'Drinks', price: 149, emoji: '🍫', active: true }
+    ];
+    let menu = JSON.parse(localStorage.getItem('yumiverse_menu') || 'null') || seedMenu;
+    let orders = JSON.parse(localStorage.getItem('yumiverse_orders') || '[]');
+    let cart = {}; let latestFeedbackUrl = ''; let nextToken = Number(localStorage.getItem('yumiverse_next_token') || '1');
+    function persist() { localStorage.setItem('yumiverse_menu', JSON.stringify(menu)); localStorage.setItem('yumiverse_orders', JSON.stringify(orders)) }
+    function toast(msg) { document.getElementById('toastMsg').textContent = msg; bootstrap.Toast.getOrCreateInstance(document.getElementById('liveToast')).show() }
+    function showSection(id) { document.getElementById(id).scrollIntoView({ behavior: 'smooth' }) }
+    function categories() { let sel = document.getElementById('categoryFilter'), v = sel.value; sel.innerHTML = '<option value="">All categories</option>' + [...new Set(menu.filter(x => x.active).map(x => x.category))].map(c => `<option>${esc(c)}</option>`).join(''); sel.value = v }
+    function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) }
+    function renderMenu() { categories(); let q = document.getElementById('menuSearch').value.toLowerCase(), cat = document.getElementById('categoryFilter').value; let items = menu.filter(x => x.active && x.name.toLowerCase().includes(q) && (!cat || x.category === cat)); document.getElementById('menuGrid').innerHTML = items.length ? items.map(x => `<div class="col-6 col-md-4"><div class="menu-card"><div class="food-art">${esc(x.emoji || '🍽️')}</div><div class="p-3"><div class="small text-secondary">${esc(x.category)}</div><div class="fw-bold mt-1">${esc(x.name)}</div><div class="d-flex justify-content-between align-items-center mt-3"><span class="price">${money(x.price)}</span><button class="btn btn-y btn-sm" onclick="addToCart(${x.id})">+ Add</button></div></div></div></div>`).join('') : '<div class="col-12"><div class="empty">No menu items found.</div></div>' }
+    function addToCart(id) { cart[id] = (cart[id] || 0) + 1; renderCart() }
+    function changeQty(id, d) { cart[id] = (cart[id] || 0) + d; if (cart[id] <= 0) delete cart[id]; renderCart() }
+    function clearCart() { cart = {}; renderCart() }
+    function cartTotal() { return Object.entries(cart).reduce((s, [id, q]) => { let it = menu.find(x => x.id == id); return s + (it ? it.price * q : 0) }, 0) }
+    function renderCart() { let entries = Object.entries(cart).filter(([id, q]) => q > 0); document.getElementById('cartItems').innerHTML = entries.length ? entries.map(([id, q]) => { let x = menu.find(m => m.id == id); return x ? `<div class="cart-line d-flex justify-content-between align-items-center gap-2"><div><div class="fw-bold">${esc(x.name)}</div><small class="text-secondary">${money(x.price)} each</small></div><div class="d-flex align-items-center gap-2"><button class="btn btn-sm btn-outline-b" onclick="changeQty(${id},-1)">−</button><strong>${q}</strong><button class="btn btn-sm btn-outline-b" onclick="changeQty(${id},1)">+</button></div><strong>${money(x.price * q)}</strong></div>` : '' }).join('') : '<div class="empty">Your order is empty.<br>Choose something delicious!</div>'; document.getElementById('subtotal').textContent = money(cartTotal()); document.getElementById('total').textContent = money(cartTotal()) }
+    function placeOrder() { let entries = Object.entries(cart).filter(([id, q]) => q > 0); let phone = document.getElementById('customerPhone').value.trim(); if (!entries.length) return toast('Please add at least one item.'); if (!/^[6-9]\d{9}$/.test(phone)) return toast('Enter a valid 10-digit Indian mobile number.'); let now = new Date(), items = entries.map(([id, q]) => { let x = menu.find(m => m.id == id); return { name: x.name, price: x.price, qty: q } }); let order = { id: 'YU' + now.getTime().toString().slice(-7), token: nextToken, date: today(), time: now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }), timestamp: now.toISOString(), phone, items, total: cartTotal(), payment: document.getElementById('paymentMethod').value }; nextToken++; localStorage.setItem('yumiverse_next_token', String(nextToken)); orders.unshift(order); persist(); latestFeedbackUrl = ''; document.getElementById('orderReceipt').innerHTML = `<div class="text-center mb-3 p-3 rounded-3" style="background:#fff6db"><div class="small text-secondary">YOUR TOKEN NUMBER</div><div style="font:700 2.5rem Fredoka;color:#4b2b17">${order.token}</div></div><p class="mb-1">Order <strong>#${order.id}</strong> has been saved.</p><div class="d-flex justify-content-between"><span>Customer</span><strong>${esc(phone)}</strong></div><div class="d-flex justify-content-between"><span>Items</span><strong>${items.reduce((s, x) => s + x.qty, 0)}</strong></div><div class="d-flex justify-content-between"><span>Payment</span><strong>${order.payment}</strong></div><hr><div class="d-flex justify-content-between fs-5"><strong>Total</strong><strong>${money(order.total)}</strong></div>${order.payment === 'Online' ? `<div class="mt-3 p-3 rounded-3 text-center" style="background:#fff9e8;border:1px dashed #e4bd45"><div class="fw-bold mb-2" style="color:#4b2b17">Scan & Pay</div><img src="payment-qr.png" alt="Yumiverse payment QR code" style="width:190px;height:190px;max-width:100%;object-fit:contain;background:#fff;padding:6px;border-radius:10px" onerror="this.style.display='none';this.nextElementSibling.classList.remove('d-none')"><div class="small text-danger d-none">Payment QR image missing. Add your QR image as <strong>payment-qr.png</strong>.</div><div class="small text-secondary mt-2">Scan this QR code using any UPI app.</div></div>` : ''}<label for="manualFeedbackLink" class="form-label fw-bold mt-3">Paste feedback link</label><input type="url" id="manualFeedbackLink" class="form-control" placeholder="https://your-feedback-link.com"><div class="small text-secondary mt-2">Paste your feedback form URL here. The same link will be shared with the customer on WhatsApp.</div>`; document.getElementById('printBillBtn').onclick = () => printThermalBill(order); document.getElementById('sendFeedbackBtn').onclick = () => { let link = document.getElementById('manualFeedbackLink').value.trim(); try { new URL(link) } catch (e) { return toast('Please paste a valid feedback URL first.') } order.feedbackLink = link; persist(); let msg = `Thank you for ordering from Yumiverse! Please share your feedback here: ${link}`; window.open('https://wa.me/91' + phone + '?text=' + encodeURIComponent(msg), '_blank') }; bootstrap.Modal.getOrCreateInstance(document.getElementById('orderModal')).show(); clearCart(); document.getElementById('customerPhone').value = ''; refreshAdmin() }
+    function adminTab(tab, btn) { ['overview', 'orders', 'menu'].forEach(t => document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab)); document.querySelectorAll('.admin-nav .nav-link').forEach(x => x.classList.remove('active')); if (btn) btn.classList.add('active'); if (tab === 'orders') renderOrders(); if (tab === 'menu') renderAdminMenu() }
+    function todayOrders() { return orders.filter(o => o.date === today()) }
+    function refreshAdmin() { let list = todayOrders(), sum = key => list.filter(o => o.payment === key).reduce((s, o) => s + o.total, 0); document.getElementById('nextTokenNumber').textContent = nextToken; document.getElementById('statOrders').textContent = list.length; document.getElementById('statSales').textContent = money(list.reduce((s, o) => s + o.total, 0)); document.getElementById('statCash').textContent = money(sum('Cash')); document.getElementById('statOnline').textContent = money(sum('Online')); document.getElementById('recentOrders').innerHTML = list.slice(0, 5).map(o => `<tr><td><strong>${o.token ?? "—"}</strong></td><td>#${o.id}</td><td>${o.time}</td><td>${esc(o.phone)}</td><td>${money(o.total)}</td><td>${o.payment}</td></tr>`).join('') || '<tr><td colspan="6" class="empty">No orders today yet.</td></tr>'; renderOrders() }
+    function renderOrders() { let date = document.getElementById('historyDate').value; let list = date ? orders.filter(o => o.date === date) : orders; document.getElementById('ordersTable').innerHTML = list.map(o => `<tr><td><strong>${o.token ?? "—"}</strong></td><td><strong>#${o.id}</strong></td><td>${o.date} ${o.time}</td><td>${esc(o.phone)}</td><td>${o.items.map(i => `${esc(i.name)} × ${i.qty}`).join(', ')}</td><td><strong>${money(o.total)}</strong></td><td>${o.payment}</td><td><button class="btn btn-sm btn-outline-b" onclick="deleteOrder('${o.id}')">Delete</button></td></tr>`).join('') || '<tr><td colspan="7" class="empty">No orders found.</td></tr>' }
+    function deleteOrder(id) { if (!confirm('Delete this order from history?')) return; orders = orders.filter(o => o.id !== id); persist(); refreshAdmin() }
+    function renderAdminMenu() { document.getElementById('adminMenuList').innerHTML = menu.map(x => `<div class="d-flex align-items-center justify-content-between gap-2 py-2 border-bottom"><div><strong>${esc(x.emoji)} ${esc(x.name)}</strong><div class="small text-secondary">${esc(x.category)} • ${money(x.price)} ${x.active ? '' : '• Hidden'}</div></div><div class="d-flex gap-1"><button class="btn btn-sm btn-outline-b" onclick="editMenu(${x.id})">Edit</button><button class="btn btn-sm btn-outline-b" onclick="toggleMenu(${x.id})">${x.active ? 'Hide' : 'Show'}</button><button class="btn btn-sm btn-outline-danger" onclick="deleteMenuItem(${x.id})">Delete</button></div></div>`).join('') || '<div class="empty">No menu items yet.</div>' }
+    function saveMenuItem() { let id = Number(document.getElementById('editMenuId').value), name = document.getElementById('itemName').value.trim(), category = document.getElementById('itemCategory').value.trim(), price = Number(document.getElementById('itemPrice').value), emoji = document.getElementById('itemEmoji').value.trim() || '🍽️'; if (!name || !category || price <= 0) return toast('Enter item name, category and a valid price.'); if (id) { let x = menu.find(m => m.id === id); Object.assign(x, { name, category, price, emoji }) } else menu.push({ id: Date.now(), name, category, price, emoji, active: true }); persist(); resetMenuForm(); renderAdminMenu(); renderMenu(); toast('Menu saved successfully.') }
+    function editMenu(id) { let x = menu.find(m => m.id === id); document.getElementById('editMenuId').value = id; document.getElementById('itemName').value = x.name; document.getElementById('itemCategory').value = x.category; document.getElementById('itemPrice').value = x.price; document.getElementById('itemEmoji').value = x.emoji; document.getElementById('menuFormTitle').textContent = 'Edit menu item'; document.getElementById('itemName').focus() }
+    function resetMenuForm() { ['editMenuId', 'itemName', 'itemCategory', 'itemPrice', 'itemEmoji'].forEach(id => document.getElementById(id).value = ''); document.getElementById('menuFormTitle').textContent = 'Add menu item' }
+    function deleteMenuItem(id) {
+      let item = menu.find(m => m.id === id);
+      if (!item) return;
+      if (!confirm(`Permanently delete "${item.name}" from the menu? Existing order history will remain unchanged.`)) return;
+      menu = menu.filter(m => m.id !== id);
+      delete cart[id];
+      persist();
+      renderAdminMenu();
+      renderMenu();
+      renderCart();
+      toast('Menu item deleted.');
+    }
+    function toggleMenu(id) { let x = menu.find(m => m.id === id); x.active = !x.active; persist(); renderAdminMenu(); renderMenu() }
+    function resetTokenCounter() {
+      if (!confirm('Reset token numbering? The next new order will receive token number 1. Existing orders will keep their old token numbers.')) return;
+      nextToken = 1; localStorage.setItem('yumiverse_next_token', '1'); refreshAdmin(); toast('Token number reset. Next order will be Token 1.');
+    }
+    function printThermalBill(order) {
+      const rows = order.items.map(i => `<div class="r-row"><span>${esc(i.name)} x${i.qty}</span><span>${money(i.price * i.qty)}</span></div>`).join('');
+      document.getElementById('printReceipt').innerHTML = `<div class="r-center"><h2>YUMIVERSE</h2><div class="r-small">Curating Midnight Indulgence</div><div class="r-line"></div><div><strong style="font-size:14px">TOKEN NO: ${order.token}</strong></div><div class="r-line"></div></div><div class="r-small">Order: #${order.id}<br>Date: ${order.date} ${order.time}<br>Mobile: ${esc(order.phone)}</div><div class="r-line"></div>${rows}<div class="r-line"></div><div class="r-row"><strong>TOTAL</strong><strong>${money(order.total)}</strong></div><div class="r-row"><span>Payment</span><span>${esc(order.payment)}</span></div>${order.payment === 'Online' ? `<div class="r-center"><div class="r-line"></div><div>SCAN & PAY</div><img src="payment-qr.png" style="width:32mm;height:32mm;object-fit:contain" onerror="this.style.display='none'"></div>` : ''}<div class="r-line"></div><div class="r-center">Thank you! Visit again 💛<div class="r-small">Powered by Yumiverse</div></div>`;
+      window.print();
+    }
+    function exportDailyPDF() { let list = todayOrders(); if (!list.length) return toast('No orders recorded today to export.'); if (!window.jspdf) return toast('PDF library did not load. Check your internet connection.'); const { jsPDF } = window.jspdf, doc = new jsPDF(); doc.setFontSize(20); doc.text('Yumiverse - Daily Order Report', 14, 18); doc.setFontSize(10); doc.text('Date: ' + today(), 14, 26); doc.text('Generated: ' + new Date().toLocaleString('en-IN'), 14, 32); let y = 43; doc.setFontSize(11); doc.text('Token', 14, y); doc.text('Order ID', 32, y); doc.text('Time', 76, y); doc.text('Mobile', 82, y); doc.text('Payment', 125, y); doc.text('Total', 165, y); y += 7; doc.setFontSize(9); list.forEach(o => { if (y > 275) { doc.addPage(); y = 20 } doc.text(String(o.token ?? '-'), 14, y); doc.text('#' + o.id, 32, y); doc.text(o.time, 76, y); doc.text(o.phone, 99, y); doc.text(o.payment, 139, y); doc.text(money(o.total), 169, y); y += 7; let details = o.items.map(i => `${i.name} x ${i.qty}`).join(', '); let lines = doc.splitTextToSize(details, 175); doc.text(lines, 18, y); y += lines.length * 4 + 3 }); y += 5; let total = list.reduce((s, o) => s + o.total, 0); doc.setFontSize(12); doc.text('Total orders: ' + list.length, 14, y); doc.text('Total sales: ' + money(total), 14, y + 8); doc.text('Cash: ' + money(list.filter(o => o.payment === 'Cash').reduce((s, o) => s + o.total, 0)), 14, y + 16); doc.text('Online: ' + money(list.filter(o => o.payment === 'Online').reduce((s, o) => s + o.total, 0)), 14, y + 24); doc.save('Yumiverse-Daily-Report-' + today() + '.pdf') }
+
+    document.getElementById('todayLabel').textContent = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); document.getElementById('historyDate').value = today(); renderMenu(); renderCart(); refreshAdmin();
+  </script>
+</body>
+
+</html>
